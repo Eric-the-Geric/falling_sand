@@ -203,8 +203,9 @@ class Fire(Particle):
                         particle = grid.board[y+i][x+j]
                         if particle.flammable:
                             if random.random() < 0.01:
-                                grid.board[y+i][x+j] = Fire(previous=particle)
-                                grid.board[y+i][x+j].processed = True
+                                particle.burning = True
+                                #grid.board[y+i][x+j] = Fire(previous=particle)
+                                #grid.board[y+i][x+j].processed = True
                                 self.processed = True
                                 break
             if self.lifetime > 0:
@@ -225,9 +226,13 @@ class Wood(Particle):
     def __init__(self, name='wood', color='brown', density=30, state=4):
         super().__init__(name='wood', color=(random.randint(190, 196), random.randint(150, 170), random.randint(125, 135)), density=30, state=4)
         self.flammable = True
+        self.burning = False
 
     def update(self, grid, y, x, dt):
-        pass
+        if self.burning:
+            self.color = (random.randint(230, 255), random.randint(140, 170), random.randint(0, 5))
+            self.health -= dt*5
+        
 
 class Stone(Particle):
     def __init__(self, name='stone', color='gray', density=100, state=0):
